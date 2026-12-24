@@ -36,15 +36,12 @@ The exact rules below come from a [player's reverse-engineering](https://parv.be
 
 Its weakness: generous aliases let people type a common first name and get upgraded to an obscure answer. The FAQ admits odd matches happen.
 
-## 2. Format
+## 2. Format (decided)
 
-**Recommendation: 6 rounds a day, each with its own film or person and its own question type.**
+- **6 mixed rounds a day**, each with its own anchor (a film, person, letter or name) and its own question type. No anchor repeats within a day.
+- **Levels**, using your three faces (still photos with CSS animation today; GIFs can be dropped in at the same paths):
 
-One film for all six rounds means one weak film ruins the day, and the questions leak each other's answers. A "one film" theme day can be a special later.
-
-**Three levels, using your three faces.** Today they are still photos with CSS animation; the repo has no GIFs. GIFs can be dropped in at the same paths.
-
-| Face | Suggested name | Meaning | Points | Sink |
+| Face | Level | Meaning | Points | Sink |
 |---|---|---|---|---|
 | red | **Mass** | what everyone says | 30 | shallow |
 | yellow | **Class** | a film fan's answer | 60 | middle |
@@ -52,44 +49,76 @@ One film for all six rounds means one weak film ruins the day, and the questions
 
 A wrong or unlisted answer is not a level. The box shakes and you try again until the timer ends; then it scores 0.
 
-## 3. The 10 questions
+## 3. The 15 questions
 
-| # | Question (anchor shown) | Answer set | Data today |
+Composer and behind-the-camera questions are dropped. The focus is actors, characters and plots.
+
+### Actors
+
+| # | Question | Example | Data |
 |---|---|---|---|
-| 1 | Name another film with **this actor** (still + name) | 15 to 150 | Partial: only films in our list. Full filmography needs TMDB |
-| 2 | Name a **song** from this film | 4 to 8 | **Missing** |
-| 3 | Name a **character** from this film (still) | 5 to 15 | Mostly there |
-| 4 | Name **another actor** in this film (still) | 10 to 30 | Have top 15 cast; fuller cast from TMDB |
-| 5 | Name another film by **this director** | 5 to 25 | Partial, as #1 |
-| 6 | Name a film with music by **this composer** | 20 to 100+ | Partial, as #1 |
-| 7 | Name someone who worked **behind the camera** | 5 to 10 | Have |
-| 8 | Name another Telugu film from **the same year** (still) | 100+ | Have our list; widen it |
-| 9 | Name a film song sung by **this singer** | 50+ | **Missing** |
-| 10 | Name a **[genre]** film from **[decade]** | 30+ | Have |
+| 1 | Name another film with this actor | still + name | Our list; TMDB filmographies to widen |
+| 2 | Name another actor in this film | still | Have top 15 cast |
+| 3 | Name an actor who has shared a film with X | Prakash Raj | Have |
+| 4 | Name an actor related to X | Chiranjeevi | Wikidata, tested |
+| 5 | Name an actor whose name starts with a letter | "R" | Have 1,579 cast names (S 310, A 177, R 164, M 136, K 108) |
+| 6 | Name a film with both A and B | Ravi Teja + Prakash Raj | Have; 25 pairs share 4 or more films |
 
-Each day draws 6 of the 10 and never repeats an anchor. A question runs only if its anchor is famous enough to be answerable and has enough answers.
+### Characters
 
-For #1, a still alone does not say which actor we mean, so the name has to be on screen.
+| # | Question | Example | Data |
+|---|---|---|---|
+| 7 | Name a character from this film | still | Mostly there |
+| 8 | Name a character this actor has played | Mahesh Babu | Have TMDB character names; need cleanup |
+| 9 | Name a film with a character called X | Priya, Ravi, Ram | Have; about 76 names appear in 8 or more films, before cleanup |
+
+### Films, plots and songs
+
+| # | Question | Example | Data |
+|---|---|---|---|
+| 10 | Name a film whose story has X | revenge, a village, a college, a double role | 512 Wikipedia plots; needs tagging |
+| 11 | Name another film by this director | still + name | Our list; TMDB to widen |
+| 12 | Name another Telugu film from the same year | still | Have; widen |
+| 13 | Name a [genre] film from [decade] | comedy, 2000s | Have |
+| 14 | Name a song from this film | still | **Missing** |
+| 15 | Name a film song sung by X | singer name | **Missing** |
+
+**Daily draw:** 6 of the 15, with at least 3 about actors or characters. A question runs only if its anchor is well known and has enough answers.
+
+### Notes on the new questions
+
+- **Family (#4):** a test query for Chiranjeevi returned Nagendra Babu, Pawan Kalyan, Ram Charan, Allu Arjun, Allu Sirish, Varun Tej, Sai Dharam Tej, Niharika, Allu Rama Lingaiah, Renu Desai and Anna Lezhneva. It follows up to three links, so each anchor needs a review, including whether former spouses count. Show only anchors with 4 or more relatives. NTR, ANR and Krishna also returned results.
+- **Characters (#8, #9):** TMDB has entries like "Cameo" and "ACP" in place of names. These must be filtered out, and nicknames added as aliases.
+- **Plot themes (#10):** word search alone is noisy. An LLM tags each plot, then you review. Films without a plot would be wrongly rejected, so pick broad themes first.
+- **Letter (#5):** accept a match on the first name or the name people use (NTR, Sunil), and say so on screen.
 
 ### What the data check found
 
 - 857 films listed; 623 are trusted Telugu matches on TMDB.
 - **Characters:** 498 of those 623 have 3 or more usable names; 374 have 6 or more.
-- **Actors and composers:** 39 lead actors have 10 or more films in our list. Devi Sri Prasad and Mani Sharma have 66 each.
 - **Songs:** we have none. In a rough sample from iTunes India, 11 of 16 films that returned a response had 3 or more songs (8 other lookups were rate-limited). "V" and "C/o Kancharapalem" showed none, so matching needs work and a fallback.
 
 ### Where to get the missing data
 
 | Need | Source | Notes |
 |---|---|---|
-| Filmographies, full cast, crew | TMDB person and movie credits | Runs in GitHub Actions, where `TMDB_TOKEN` already lives |
+| Filmographies, full cast | TMDB person and movie credits | Runs in GitHub Actions, where `TMDB_TOKEN` already lives |
+| Family links | Wikidata | Free; tested |
 | Song titles, singers | iTunes Search API (primary) | Free, no key, about 20 requests a minute |
-| Song titles, lyricists (gap filler) | Wikipedia soundtrack tables | Heavily rate-limited from here; use Actions. Coverage not yet measured |
+| Gap filler for songs | Wikipedia soundtrack tables | Heavily rate-limited from here; use Actions. Coverage not yet measured |
+| Song popularity | **YouTube view counts** | Needs your API key (below) |
 | Fame of films and people | IMDb rating files; Wikipedia pageviews | IMDb data is non-commercial only |
-| Song fame | YouTube view counts (optional) | Needs a Google API key; 100 searches a day by default; check their rules on storing counts |
 | Aliases | TMDB alternative titles, Wikidata, a hand-kept file | |
 
-Not useful: Spotify no longer returns a popularity score to new apps, JioSaavn has no official API, and Deezer's Telugu results were poor. MusicBrainz knows the albums but I did not check track coverage.
+Not useful: Spotify no longer returns a popularity score to new apps, JioSaavn has no official API, and Deezer's Telugu results were poor.
+
+**YouTube key setup (yours to do; needed at build step 4):**
+
+1. In Google Cloud Console, create a project and enable **YouTube Data API v3**.
+2. Under Credentials, create an API key and restrict it to that API.
+3. In `telugu-wordle` on GitHub: Settings, Secrets and variables, Actions, add `YOUTUBE_API_KEY`. Do not paste it in chat.
+
+The default allowance is 100 searches a day, so filling songs for hundreds of films takes several days of runs, starting with the films in the first puzzles. I have not checked YouTube's rules on storing view counts; I will before saving any.
 
 ## 4. Ranking answers
 
@@ -99,7 +128,8 @@ Tiers are worked out when the puzzle is built and frozen for the day.
    - Films: IMDb votes and Wikipedia pageviews.
    - Actors and crew: pageviews and film count; billing order within the film.
    - Characters: billing order and how often the name appears in the plot text.
-   - Songs: YouTube views if we add a key. Without one, how many compilation albums reissue the song on iTunes, which needs checking.
+   - Songs: YouTube view counts.
+   - Relatives, co-stars, letter and name questions: the fame of the actor or film given.
 2. Cut into levels: top quarter or so is Mass, the middle is Class, the rest is Cult. For small sets (songs), rank by hand order: the biggest hit is Mass, the least known is Cult.
 3. A **review file** lists each upcoming puzzle's answers and levels, so you can override any of them. TMDB votes alone are too thin (the 200th film has 19).
 4. Later, blend in what players actually typed. This needs the telemetry database connected, which it is not yet.
@@ -126,24 +156,24 @@ Rejected guesses get logged so missing answers can be added. A test file of real
 4. **Next**, six times.
 5. **Result:** total depth, the six levels, one deeper answer you could have given per round, share text.
 
-**Theme:** keep the sinking motion but use our own art, not krillion's ocean. I suggest dropping down a **film reel through Tollywood's past**, with depth markers like "First day first show", "Re-release", "Doordarshan Sunday" and "Lost reel". This needs a dark theater variant of the current paper design. Respect reduced-motion settings.
+**Theme (decided): film-reel descent.** We keep krillion's sinking motion with our own art: you drop down a **film reel through Tollywood's past**, with depth markers like "First day first show", "Re-release", "Doordarshan Sunday" and "Lost reel". This needs a dark theater variant of the current paper design. Respect reduced-motion settings.
 
 ## 7. Build order
 
 | Step | What | Done when |
 |---|---|---|
 | 1 | Matcher and its tests | Misspelling list passes |
-| 2 | Playable prototype at `/v3` with 3 hand-checked films and questions 3, 4, 7, 10 | You have played it on your phone |
+| 2 | Playable prototype at `/v3` with 3 hand-checked films and questions 2, 5, 7, 13 | You have played it on your phone |
 | 3 | Descent animation and result screen | Fits a small phone without scrolling |
-| 4 | Data scripts and workflow: filmographies, songs, fame | Coverage report for all 10 questions |
+| 4 | Data scripts and workflow: filmographies, family, songs, YouTube views, fame | Coverage report for all 15 questions |
 | 5 | Puzzle builder, review file, 30-day queue | You have reviewed week one |
 | 6 | Make v3 the home page, move the current game to `/classic-daily` | Your go-ahead |
 
 New files: `lib/v3/{match,rarity,build}.js`, `pages/v3/index.js`, `pages/api/v3/{today,submit}.js`, `components/v3/`, `scripts/build-v3-data.mjs`, `puzzles/v3-queue.json`. The current game stays untouched until step 6. Other languages are not touched.
 
-## 8. Decisions for you
+## 8. Decisions
 
-1. Six mixed rounds (recommended) or one film a day?
-2. Level names: Mass / Class / Cult, or your own?
-3. Theme: film-reel descent, or something closer to water?
-4. Will you create a free YouTube API key for song popularity? Step 2 does not need it.
+- Six mixed rounds a day.
+- Levels: Mass, Class, Cult.
+- Theme: film-reel descent.
+- Song popularity: YouTube view counts, with a key you will create.
