@@ -139,8 +139,8 @@ Tiers are worked out when the puzzle is built and frozen for the day.
 Popular names should be what gets **asked**; lesser-known ones are what earns **Cult** as answers.
 
 - Pick anchors (the actor, film or singer shown) from the most famous first, and start with films people know well.
-- **Have now:** TMDB vote counts (thin: median 12, and 287 of 623 films have under 10), film count per actor, billing order.
-- **To fetch:** IMDb vote counts for Telugu films (main signal for films) and Wikipedia pageviews (main signal for people). Neither is stored for Telugu yet.
+- **Fetched** (`twordle/movie-data/popularity.json` in `telugu-wordle`, branch `claude/gallant-johnson-80gsme`): 622 films, 615 with IMDb votes; 1,596 actors, 902 with Wikipedia page views. Refresh with the "Fetch popularity data" workflow.
+- **Limit:** English Wikipedia views are worldwide, so pan-India names rank above some Telugu favourites (Chiranjeevi is 22nd). The hand list below corrects this.
 - A hand-kept list of stars and hit films boosts or removes anchors.
 
 ## 5. Matching and autocorrect
