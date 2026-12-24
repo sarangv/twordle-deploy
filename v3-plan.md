@@ -134,6 +134,15 @@ Tiers are worked out when the puzzle is built and frozen for the day.
 3. A **review file** lists each upcoming puzzle's answers and levels, so you can override any of them. TMDB votes alone are too thin (the 200th film has 19).
 4. Later, blend in what players actually typed. This needs the telemetry database connected, which it is not yet.
 
+### Favoring popular actors and films
+
+Popular names should be what gets **asked**; lesser-known ones are what earns **Cult** as answers.
+
+- Pick anchors (the actor, film or singer shown) from the most famous first, and start with films people know well.
+- **Have now:** TMDB vote counts (thin: median 12, and 287 of 623 films have under 10), film count per actor, billing order.
+- **To fetch:** IMDb vote counts for Telugu films (main signal for films) and Wikipedia pageviews (main signal for people). Neither is stored for Telugu yet.
+- A hand-kept list of stars and hit films boosts or removes anchors.
+
 ## 5. Matching and autocorrect
 
 Runs on our server (`/api/v3/submit`), so answers never reach the browser. No dropdown suggestions, since they would give answers away.
