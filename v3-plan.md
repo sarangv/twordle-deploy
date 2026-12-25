@@ -176,9 +176,9 @@ Rejected guesses get logged so missing answers can be added. A test file of real
 | 3 | Descent animation and result screen | Fits a small phone without scrolling |
 | 4 | Data scripts and workflow: filmographies, family, songs, YouTube views, fame | Coverage report for all 15 questions |
 | 5 | Puzzle builder, review file, 30-day queue | You have reviewed week one |
-| 6 | Make v3 the home page, move the current game to `/classic-daily` | Your go-ahead |
+| 6 | Release v3 at its own address, `/v3`. The current home page stays as it is | Your go-ahead to merge to `main` |
 
-New files: `lib/v3/{match,rarity,build}.js`, `pages/v3/index.js`, `pages/api/v3/{today,submit}.js`, `components/v3/`, `scripts/build-v3-data.mjs`, `puzzles/v3-queue.json`. The current game stays untouched until step 6. Other languages are not touched.
+New files: `lib/v3/{match,rarity,build}.js`, `pages/v3/index.js`, `pages/api/v3/{today,submit}.js`, `components/v3/`, `scripts/build-v3-data.mjs`, `puzzles/v3-queue.json`. The current home page and game are never replaced. Other languages are not touched.
 
 ## 8. Decisions
 
